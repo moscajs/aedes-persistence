@@ -146,9 +146,17 @@ The subscriptions are in the format:
 {
   clientId: client.id,
   topic: sub.topic,
-  qos: sub.qos
+  qos: sub.qos,
+  nl: sub.nl,
+  rap: sub.rap,
+  rh: sub.rh
 }
 ```
+
+`nl` (No Local), `rap` (Retain As Published) and `rh` (Retain Handling) are
+the MQTT 5.0 subscription options. They must be returned as they were passed to
+[`addSubscriptions`](#addSubscriptions). Without `nl`, a broker can't tell that a
+client's own message must not be queued for that client.
 
 -------------------------------------------------------
 <a name="cleanSubscriptions"></a>
